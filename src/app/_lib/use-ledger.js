@@ -1,10 +1,9 @@
-"use client";
-
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   SESSION_KEY, cachedSession, clearShop, localLedger, pending, queue, removePending,
-  request, saveSession, saveSnapshot,
-} from "./ledger-store";
+  saveSession, saveSnapshot,
+} from "./browser-store";
+import { request } from "./api-client";
 
 export function useLedger() {
   const [session, setSession] = useState(undefined);
