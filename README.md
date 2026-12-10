@@ -1,6 +1,6 @@
 # Kirana Udhaar Ledger
 
-A shop ledger for customer credit, payments, and UPI reminders. The Next.js interface and the Express JSON API share one origin. Mongoose manages the MongoDB connection, and the API uses bcrypt password hashes and JWT sessions in HTTP-only cookies. Each account only sees its own ledger.
+A shop ledger for customer credit, payments, and UPI reminders. Next.js serves the interface and the JSON API. API Route Handlers live in `src/app/api`. Mongoose manages the MongoDB connection, and the API uses bcrypt password hashes and JWT sessions in HTTP-only cookies. Each account only sees its own ledger.
 
 ## Run locally
 
@@ -20,7 +20,7 @@ JWT_SECRET=replace-with-a-generated-secret
 
 Run `npm run dev` and visit [localhost:3000](http://localhost:3000). Sign up with your shop name, then add a customer and record credit or a payment. Set your UPI ID under **Settings** to use payment reminders.
 
-Run `npm run build` followed by `npm start` for production. Set `COOKIE_SECURE=true` behind HTTPS. Optional variables include `PORT` (default `3000`), `HOST` (default `0.0.0.0`), and `MONGODB_DB` (default `kirana`). Multiple app instances should use the same JWT secret and database. The in-process login rate limiter is per instance, so deployments spanning multiple instances should also rate-limit at the reverse proxy.
+Run `npm run build` followed by `npm start` for production. Set `COOKIE_SECURE=true` behind HTTPS. Use `--port` or `--hostname` with the Next.js CLI to change the listener. Set `MONGODB_DB` to use a database other than `kirana`. Multiple app instances should use the same JWT secret and database. The in-process login rate limiter is per instance, so deployments spanning multiple instances should also rate-limit at the reverse proxy.
 
 ## Using the ledger
 
@@ -29,7 +29,7 @@ Run `npm run build` followed by `npm start` for production. Set `COOKIE_SECURE=t
 - Sign in and open the ledger online at least once. In the production build on HTTPS or localhost, the service worker caches the app shell for offline reloads. Use `npm start` after a build to test offline reloads. Customer and transaction changes persist in this browser while offline and sync when the app reconnects. If the app was closed, reopen it to sync. Use a trusted browser profile because offline copies are stored on the device. First-time sign-in and UPI settings changes require the server.
 - Existing prototype records without an owner remain in MongoDB. They are hidden from all shops until an administrator can establish which shop owns them.
 
-## Express API
+## Next.js API
 
 | Endpoint | Purpose |
 | --- | --- |

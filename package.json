@@ -3,15 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node server/index.js",
+    "dev": "next dev",
     "build": "next build",
-    "start": "NODE_ENV=production node server/index.js"
+    "start": "next start"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
-    "@next/env": "16.5.1",
     "bcryptjs": "^3.0.3",
-    "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.3",
     "next": "16.5.1",
